@@ -1,48 +1,115 @@
 {% extends "base.html" %}
+{% block title %}Cart · Flash Studio{% endblock %}
+
 {% block content %}
-<h2>Your Cart</h2>
+<div class="container py-4">
 
-{% if items %}
-<table class="cart-table">
-  <thead>
-    <tr>
-      <th>Product</th>
-      <th>Price</th>
-      <th>Quantity</th>
-      <th>Subtotal</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for it in items %}
-    <tr>
-      <td>{{ it.product.title }}</td>
-      <td>{{ it.product.price_cents / 100 | round(2) }} USD</td>
-      <td>
-        <form action="{{ url_for('cart_remove', product_id=it.product.id) }}" method="post" style="display:inline;">
-          <button type="submit" class="qty-btn">−</button>
-        </form>
-        {{ it.qty }}
-        <form action="{{ url_for('cart_add', product_id=it.product.id) }}" method="post" style="display:inline;">
-          <button type="submit" class="qty-btn">+</button>
-        </form>
-      </td>
-      <td>{{ (it.product.price_cents * it.qty) / 100 | round(2) }} USD</td>
-      <td>
-        <form action="{{ url_for('cart_delete', product_id=it.product.id) }}" method="post">
-          <button type="submit" class="remove-btn">Remove</button>
-        </form>
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+  <h1 class="h3 mb-4">Your Cart</h1>
 
-<p><strong>Total:</strong> {{ total / 100 | round(2) }} USD</p>
+  {% if items and items|length > 0 %}
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th style="min-width: 260px;">Item</th>
+          <th>Options</th>
+          <th class="text-end">Unit</th>
+          <th style="width: 220px;">Qty</th>
+          <th class="text-end">Subtotal</th>
+          <th class="text-center" style="width: 110px;">Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in items %}
+        <tr>
+          <!-- Item (image + title) -->
+          <td>
+            <div class="d-flex align-items-center gap-3">
+              {% if it.image %}
+                <img
+                  src="{{ url_for('static', filename='uploads/' ~ it.image) }}"
+                  alt="{{ it.title }}"
+                  style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;"
+                >
+              {% else %}
+                <img
+                  src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+                  alt="{{ it.title }}"
+                  style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;"
+                >
+              {% endif %}
+              <div class="fw-semibold">{{ it.title }}</div>
+            </div>
+          </td>
 
-<a href="{{ url_for('checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+          <!-- Options -->
+          <td>
+            <div class="text-muted small">
+              {{ it.size }} · {{ it.frame }}
+            </div>
+          </td>
 
-{% else %}
-<p>Your cart is empty.</p>
-{% endif %}
+          <!-- Unit price -->
+          <td class="text-end">
+            S$ {{ '%.2f' % (it.unit_price_cents / 100.0) }}
+          </td>
+
+          <!-- Quantity controls -->
+          <td>
+            <div class="d-flex align-items-center" style="max-width:220px;">
+              <form action="{{ url_for('public.cart_dec', item_idx=it.idx) }}" method="post" class="me-2">
+                <button class="btn btn-outline-secondary" type="submit" aria-label="decrease">−</button>
+              </form>
+              <div class="px-3 text-center" style="min-width: 2rem;">{{ it.qty }}</div>
+              <form action="{{ url_for('public.cart_inc', item_idx=it.idx) }}" method="post" class="ms-2">
+                <button class="btn btn-outline-secondary" type="submit" aria-label="increase">+</button>
+              </form>
+            </div>
+          </td>
+
+          <!-- Subtotal -->
+          <td class="text-end">
+            S$ {{ '%.2f' % (it.subtotal_cents / 100.0) }}
+          </td>
+
+          <!-- Remove -->
+          <td class="text-center">
+            <form action="{{ url_for('public.cart_del', item_idx=it.idx) }}" method="post">
+              <button class="btn btn-outline-danger btn-sm" type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+      <!-- Total row -->
+      <tfoot>
+        <tr>
+          <th colspan="4" class="text-end">Total</th>
+          <th class="text-end">
+            S$ {{ '%.2f' % (total / 100.0) }}
+          </th>
+          <th></th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <a href="{{ url_for('public.shop') }}" class="btn btn-outline-primary">Continue Shopping</a>
+    <a href="{{ url_for('public.checkout') }}" class="btn btn-primary px-4">Proceed to Checkout</a>
+  </div>
+
+  {% else %}
+
+  <!-- Empty state -->
+  <div class="text-center py-5">
+    <h2 class="h4 mb-2">Your cart is empty</h2>
+    <p class="text-muted mb-4">Browse our collections and add something you love.</p>
+    <a class="btn btn-primary" href="{{ url_for('public.shop') }}">Shop Prints</a>
+  </div>
+
+  {% endif %}
+
+</div>
 {% endblock %}
