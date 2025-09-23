@@ -12,7 +12,7 @@
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
 
-    <!-- Favicon (optional: add your logo here) -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/flash_logo.png') }}">
   </head>
   <body class="bg-light d-flex flex-column min-vh-100">
@@ -20,7 +20,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm">
       <div class="container">
-        <!-- Brand with logo -->
+        <!-- Brand -->
         <a class="navbar-brand" href="{{ url_for('public.index') }}">
           <img src="{{ url_for('static', filename='images/flash_logo.png') }}" alt="Flash Studio Logo" height="30" class="me-2">
           Flash Studio
@@ -32,58 +32,68 @@
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav ms-auto align-items-center gap-2">
-  <!-- Collections -->
-  <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" href="#" id="navCollections" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-      Collections
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="navCollections">
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}">All Prints</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Automobile">Automobile</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Black%20%26%20White">Black &amp; White</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Film">Film</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Nature">Nature</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=People">People</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Travel">Travel</a></li>
-      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Water">Water</a></li>
-    </ul>
-  </li>
+            <!-- Collections -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navCollections" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Collections
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="navCollections">
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}">All Prints</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Automobile">Automobile</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Black%20%26%20White">Black &amp; White</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Film">Film</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Nature">Nature</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=People">People</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Travel">Travel</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Water">Water</a></li>
+              </ul>
+            </li>
 
-  <!-- Corporate & Events -->
-  <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" href="#" id="navCorp" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-      Corporate &amp; Events
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="navCorp">
-      <li><a class="dropdown-item" href="#">Corporate Photography &amp; Headshot</a></li>
-      <li><a class="dropdown-item" href="#">Event Photography</a></li>
-      <li><a class="dropdown-item" href="#">Birthday Photography</a></li>
-      <li><a class="dropdown-item" href="#">Wedding Photography</a></li>
-      <li><a class="dropdown-item" href="#">Photo Booth</a></li>
-      <li><a class="dropdown-item" href="#">Video Production</a></li>
-      <li><a class="dropdown-item" href="#">360 Virtual Tour</a></li>
-    </ul>
-  </li>
+            <!-- Corporate & Events -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navCorp" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Corporate &amp; Events
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="navCorp">
+                <li><a class="dropdown-item" href="#">Corporate Photography &amp; Headshot</a></li>
+                <li><a class="dropdown-item" href="#">Event Photography</a></li>
+                <li><a class="dropdown-item" href="#">Birthday Photography</a></li>
+                <li><a class="dropdown-item" href="#">Wedding Photography</a></li>
+                <li><a class="dropdown-item" href="#">Photo Booth</a></li>
+                <li><a class="dropdown-item" href="#">Video Production</a></li>
+                <li><a class="dropdown-item" href="#">360 Virtual Tour</a></li>
+              </ul>
+            </li>
 
-  <li class="nav-item"><a class="nav-link" href="{{ url_for('public.about') }}">About</a></li>
-  <li class="nav-item"><a class="nav-link" href="{{ url_for('public.contact') }}">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('public.about') }}">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('public.contact') }}">Contact</a></li>
 
-  <!-- keep your auth/admin links if you like -->
-  <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
-  <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">Sign up</a></li>
-  <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.login') }}">Admin</a></li>
-  <!-- add cart link-->
-  <li class="nav-item ms-2">
-  <a class="nav-link position-relative" href="{{ url_for('public.cart') }}">
-    Cart
-    {% if cart_count %}
-      <span class="badge rounded-pill bg-primary cart-badge">{{ cart_count }}</span>
-    {% endif %}
-  </a>
-</li>
+            <!-- Auth links -->
+            {% if current_user.is_authenticated %}
+              <li class="nav-item">
+                <span class="navbar-text">Hello, {{ current_user.name or current_user.email }}</span>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+              </li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">Sign up</a></li>
+            {% endif %}
 
-</ul>
+            <!-- Admin link -->
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.login') }}">Admin</a></li>
 
+            <!-- Cart link -->
+            <li class="nav-item ms-2">
+              <a class="nav-link position-relative" href="{{ url_for('public.cart') }}">
+                Cart
+                {% if cart_count %}
+                  <span class="badge rounded-pill bg-primary cart-badge">{{ cart_count }}</span>
+                {% endif %}
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </nav>
@@ -91,6 +101,17 @@
     <!-- Main content -->
     <main class="flex-grow-1 py-4">
       <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
       </div>
     </main>

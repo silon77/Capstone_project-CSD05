@@ -19,11 +19,11 @@
             <p class="text-muted mb-0">Sign in with your email address</p>
           </div>
 
+          <!-- Local login form -->
           <form method="post" novalidate>
             <div class="mb-3">
               <label class="form-label">Email address</label>
-              <!-- keep name='username' to match your backend -->
-              <input class="form-control form-control-lg" name="username" placeholder="Email Address" required>
+              <input class="form-control form-control-lg" type="email" name="email" placeholder="Email Address" required>
             </div>
             <div class="mb-2">
               <label class="form-label">Password</label>
@@ -44,6 +44,18 @@
           <div class="text-center mt-4">
             <span class="text-muted">Don't have an account?</span>
             <a href="{{ url_for('auth.register') }}" class="ms-1">Sign up now</a>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- Google login button -->
+          <div class="d-grid">
+            <a href="{{ url_for('auth.login_google') }}" class="btn btn-outline-dark btn-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="me-2 bi bi-google" viewBox="0 0 16 16">
+                <path d="M8.159 6.581v2.597h3.905c-.158 1.021-1.181 2.994-3.905 2.994a4.517 4.517 0 1 1 0-9.033 4.3 4.3 0 0 1 3.012 1.169l2.047-1.97A7.15 7.15 0 0 0 8.159 1.5c-3.623 0-6.566 2.942-6.566 6.566s2.943 6.566 6.566 6.566c3.796 0 6.316-2.668 6.316-6.415 0-.431-.048-.758-.107-1.086H8.159z"/>
+              </svg>
+              Continue with Google
+            </a>
           </div>
         </div>
       </div>
