@@ -31,29 +31,59 @@
         </button>
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('public.index') }}">Home</a>
-            </li>
-            {% if not session.get('user_id') %}
-              <li class="nav-item">
-                <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="{{ url_for('auth.register') }}">Sign up</a>
-              </li>
-            {% else %}
-              <li class="nav-item">
-                <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
-              </li>
-            {% endif %}
+          <ul class="navbar-nav ms-auto align-items-center gap-2">
+  <!-- Collections -->
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navCollections" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+      Collections
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="navCollections">
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}">All Prints</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Automobile">Automobile</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Black%20%26%20White">Black &amp; White</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Film">Film</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Nature">Nature</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=People">People</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Travel">Travel</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('public.shop') }}?category=Water">Water</a></li>
+    </ul>
+  </li>
 
-            {% if session.get("admin") %}
-              <li class="nav-item">
-                <a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin</a>
-              </li>
-            {% endif %}
-          </ul>
+  <!-- Corporate & Events -->
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navCorp" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+      Corporate &amp; Events
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="navCorp">
+      <li><a class="dropdown-item" href="#">Corporate Photography &amp; Headshot</a></li>
+      <li><a class="dropdown-item" href="#">Event Photography</a></li>
+      <li><a class="dropdown-item" href="#">Birthday Photography</a></li>
+      <li><a class="dropdown-item" href="#">Wedding Photography</a></li>
+      <li><a class="dropdown-item" href="#">Photo Booth</a></li>
+      <li><a class="dropdown-item" href="#">Video Production</a></li>
+      <li><a class="dropdown-item" href="#">360 Virtual Tour</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('public.about') }}">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('public.contact') }}">Contact</a></li>
+
+  <!-- keep your auth/admin links if you like -->
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">Sign up</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.login') }}">Admin</a></li>
+  <!-- add cart link-->
+  <li class="nav-item ms-2">
+  <a class="nav-link position-relative" href="{{ url_for('public.cart') }}">
+    Cart
+    {% if cart_count %}
+      <span class="badge rounded-pill bg-primary cart-badge">{{ cart_count }}</span>
+    {% endif %}
+  </a>
+</li>
+
+</ul>
+
         </div>
       </div>
     </nav>

@@ -7,6 +7,7 @@ from routes.public import public_bp
 from routes.admin import admin_bp
 from routes.auth import auth_bp
 
+
 app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
@@ -30,3 +31,6 @@ def inject_user():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+
